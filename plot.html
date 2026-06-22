@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #layout {
+            position: relative;
+            width: 1200px;
+            height: 800px;
+            background: #f9f9f9;
+            margin: auto;
+            border: 2px solid #ccc;
+        }
+
+        /* Roads */
+        .road {
+            position: absolute;
+            background: #c26a2e;
+        }
+
+        /* Plot */
+        .plot {
+            position: absolute;
+            border: 1px solid #000;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .plot:hover {
+            transform: scale(1.05);
+            z-index: 20;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Tooltip */
+        #tooltip {
+            position: fixed;
+            background: #111;
+            color: #fff;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="layout"></div>
+    <div id="tooltip"></div>
+</body>
+<script>
+const layout = document.getElementById("layout");
+const tooltip = document.getElementById("tooltip");
+
+/* ---------- ROADS ---------- */
+[
+  { x: 550, y: 0, w: 100, h: 800 },
+  { x: 0, y: 350, w: 1200, h: 100 }
+].forEach(r => {
+  const d = document.createElement("div");
+  d.className = "road";
+  Object.assign(d.style, {
+    left: r.x + "px",
+    top: r.y + "px",
+    width: r.w + "px",
+    height: r.h + "px"
+  });
+  layout.appendChild(d);
+});
+
+/* ---------- ALL PLOTS ---------- */
+const plots = [
+
+  /* CENTER BLOCK */
+  {id:21,x:200,y:370,w:100,h:120,c:"#16a34a"},
+  {id:22,x:300,y:370,w:100,h:120,c:"#16a34a"},
+  {id:23,x:400,y:370,w:100,h:120,c:"#16a34a"},
+  {id:24,x:500,y:370,w:100,h:120,c:"#fde047"},
+
+  {id:35,x:200,y:500,w:100,h:120,c:"#fde047"},
+  {id:34,x:300,y:500,w:100,h:120,c:"#16a34a"},
+  {id:33,x:400,y:500,w:100,h:120,c:"#16a34a"},
+  {id:32,x:500,y:500,w:100,h:120,c:"#16a34a"},
+
+  {id:25,x:700,y:370,w:100,h:120,c:"#fde047"},
+  {id:26,x:800,y:370,w:100,h:120,c:"#16a34a"},
+  {id:27,x:900,y:370,w:100,h:120,c:"#fde047"},
+
+  {id:30,x:700,y:500,w:100,h:120,c:"#ccc"},
+  {id:29,x:800,y:500,w:100,h:120,c:"#ccc"},
+  {id:28,x:900,y:500,w:100,h:120,c:"#ccc"},
+
+  /* TOP STRAIGHT ROW */
+  {id:1,x:300,y:120,w:80,h:80,c:"#38bdf8"},
+  {id:2,x:380,y:120,w:80,h:80,c:"#38bdf8"},
+  {id:3,x:460,y:120,w:80,h:80,c:"#38bdf8"},
+  {id:4,x:540,y:120,w:80,h:80,c:"#38bdf8"},
+
+  /* IRREGULAR (EXACT SHAPE USING POLYGON) */
+  {
+    id:5,
+    x:650,
+    y:120,
+    w:120,
+    h:80,
+    c:"#38bdf8",
+    clip:"polygon(0 0, 100% 0, 80% 100%, 0% 100%)"
+  },
+
+  {
+    id:6,
+    x:770,
+    y:120,
+    w:120,
+    h:80,
+    c:"#38bdf8",
+    clip:"polygon(20% 0, 100% 0, 100% 100%, 0% 100%)"
+  }
+
+];
+
+/* ---------- CREATE ---------- */
+plots.forEach(p => {
+  const d = document.createElement("div");
+  d.className = "plot";
+
+  Object.assign(d.style, {
+    left: p.x + "px",
+    top: p.y + "px",
+    width: p.w + "px",
+    height: p.h + "px",
+    background: p.c
+  });
+
+  if (p.clip) {
+    d.style.clipPath = p.clip;
+  }
+
+  d.innerText = p.id;
+
+  d.onmousemove = (e) => {
+    tooltip.style.display = "block";
+    tooltip.style.left = e.pageX + 10 + "px";
+    tooltip.style.top = e.pageY + 10 + "px";
+    tooltip.innerText = `Plot ${p.id}`;
+  };
+
+  d.onmouseleave = () => tooltip.style.display = "none";
+
+  layout.appendChild(d);
+});
+</script>
+</html>
